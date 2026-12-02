@@ -1,5 +1,18 @@
 import { Fragment, useCallback, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
+import {
+  Cloud,
+  CloudDrizzle,
+  CloudLightning,
+  CloudRain,
+  CloudSnow,
+  Sun,
+  WaterDrop,
+  Wind,
+  type IconDefinition,
+  type IconPack,
+} from '@boxicons/js';
+import BoxIcon from './BoxIcon';
 import { MoscowWeatherSkeleton } from './Skeletons';
 
 const WTTR_URL = 'https://wttr.in/Moscow';
@@ -27,26 +40,24 @@ const WIND_DIRS: Record<string, string> = {
   W: 'З', WNW: 'ЗСЗ', NW: 'СЗ', NNW: 'ССЗ',
 };
 
-// WWO weather codes wttr.in reports; anything unknown falls back to the cloud.
-// Boxicons 2.1.4 has no filled cloud-drizzle/cloud-snow, those use the regular weight.
-const ICONS: Record<number, string> = {
-  113: 'bxs-sun',
-  116: 'bxs-cloud', 119: 'bxs-cloud', 122: 'bxs-cloud',
-  143: 'bxs-cloud', 248: 'bxs-cloud', 260: 'bxs-cloud',
-  176: 'bx-cloud-drizzle', 263: 'bx-cloud-drizzle', 266: 'bx-cloud-drizzle',
-  281: 'bx-cloud-drizzle', 284: 'bx-cloud-drizzle', 311: 'bx-cloud-drizzle',
-  293: 'bxs-cloud-rain', 296: 'bxs-cloud-rain', 299: 'bxs-cloud-rain', 302: 'bxs-cloud-rain',
-  308: 'bxs-cloud-rain', 314: 'bxs-cloud-rain', 317: 'bxs-cloud-rain', 320: 'bxs-cloud-rain',
-  353: 'bxs-cloud-rain', 356: 'bxs-cloud-rain', 359: 'bxs-cloud-rain', 362: 'bxs-cloud-rain',
-  365: 'bxs-cloud-rain', 368: 'bxs-cloud-rain',
-  323: 'bx-cloud-snow', 326: 'bx-cloud-snow', 329: 'bx-cloud-snow', 332: 'bx-cloud-snow',
-  335: 'bx-cloud-snow', 338: 'bx-cloud-snow', 350: 'bx-cloud-snow', 371: 'bx-cloud-snow',
-  374: 'bx-cloud-snow', 377: 'bx-cloud-snow',
-  200: 'bxs-cloud-lightning', 386: 'bxs-cloud-lightning', 389: 'bxs-cloud-lightning',
-  392: 'bxs-cloud-lightning', 395: 'bxs-cloud-lightning',
+const ICONS: Record<number, { icon: IconDefinition; pack: IconPack }> = {
+  113: { icon: Sun, pack: 'filled' },
+  116: { icon: Cloud, pack: 'filled' }, 119: { icon: Cloud, pack: 'filled' }, 122: { icon: Cloud, pack: 'filled' },
+  143: { icon: Cloud, pack: 'filled' }, 248: { icon: Cloud, pack: 'filled' }, 260: { icon: Cloud, pack: 'filled' },
+  176: { icon: CloudDrizzle, pack: 'basic' }, 263: { icon: CloudDrizzle, pack: 'basic' }, 266: { icon: CloudDrizzle, pack: 'basic' },
+  281: { icon: CloudDrizzle, pack: 'basic' }, 284: { icon: CloudDrizzle, pack: 'basic' }, 311: { icon: CloudDrizzle, pack: 'basic' },
+  293: { icon: CloudRain, pack: 'filled' }, 296: { icon: CloudRain, pack: 'filled' }, 299: { icon: CloudRain, pack: 'filled' }, 302: { icon: CloudRain, pack: 'filled' },
+  308: { icon: CloudRain, pack: 'filled' }, 314: { icon: CloudRain, pack: 'filled' }, 317: { icon: CloudRain, pack: 'filled' }, 320: { icon: CloudRain, pack: 'filled' },
+  353: { icon: CloudRain, pack: 'filled' }, 356: { icon: CloudRain, pack: 'filled' }, 359: { icon: CloudRain, pack: 'filled' }, 362: { icon: CloudRain, pack: 'filled' },
+  365: { icon: CloudRain, pack: 'filled' }, 368: { icon: CloudRain, pack: 'filled' },
+  323: { icon: CloudSnow, pack: 'basic' }, 326: { icon: CloudSnow, pack: 'basic' }, 329: { icon: CloudSnow, pack: 'basic' }, 332: { icon: CloudSnow, pack: 'basic' },
+  335: { icon: CloudSnow, pack: 'basic' }, 338: { icon: CloudSnow, pack: 'basic' }, 350: { icon: CloudSnow, pack: 'basic' }, 371: { icon: CloudSnow, pack: 'basic' },
+  374: { icon: CloudSnow, pack: 'basic' }, 377: { icon: CloudSnow, pack: 'basic' },
+  200: { icon: CloudLightning, pack: 'filled' }, 386: { icon: CloudLightning, pack: 'filled' }, 389: { icon: CloudLightning, pack: 'filled' },
+  392: { icon: CloudLightning, pack: 'filled' }, 395: { icon: CloudLightning, pack: 'filled' },
 };
 
-const iconClass = (code: number | null) => `bx ${ICONS[code ?? -1] ?? 'bxs-cloud'} align-middle`;
+const iconFor = (code: number | null) => ICONS[code ?? -1] ?? { icon: Cloud, pack: 'filled' as const };
 
 const formatTemp = (temp: number | null) => (temp === null ? '?' : `${temp}°`);
 
@@ -85,14 +96,14 @@ const MoscowWeather = () => {
     ? [
         weather.windSpeed !== null ? (
           <>
-            <i className="bx bx-wind" role="img" aria-label="ветер" />{' '}
+            <BoxIcon icon={Wind} ariaLabel="ветер" />{' '}
             {weather.windDir ? `${WIND_DIRS[weather.windDir] ?? weather.windDir}` : ''}{', '}
             {weather.windSpeed} км/ч
           </>
         ) : null,
         weather.humidity !== null ? (
           <>
-            <i className="bx bxs-droplet" role="img" aria-label="влажность" /> {weather.humidity}%
+            <BoxIcon icon={WaterDrop} pack="filled" ariaLabel="влажность" /> {weather.humidity}%
           </>
         ) : null,
         weather.min !== null && weather.max !== null ? (
@@ -105,15 +116,16 @@ const MoscowWeather = () => {
 
   return (
       <div className="rounded-4xl p-4 border-2 min-w-0 transition-transform">
-        <p>
-          <svg xmlns="http://www.w3.org/2000/svg" width="1.25em" height="1.25em" viewBox="0 0 24 24" className="weather-icon">
+        <p className="text-xs opacity-60">
+          <svg xmlns="http://www.w3.org/2000/svg" width="1.25em" height="1.25em" viewBox="0 0 24 24" className="icon-stuff">
 	<path d="M0 0h24v24H0z" fill="none" />
 	<path fill="currentColor" d="M12 2C6.49 2 2 6.49 2 12c0 .55.45 1 1 1h8v6c0 1.65 1.35 3 3 3s3-1.35 3-3v-1h-2v1c0 .55-.45 1-1 1s-1-.45-1-1v-6h8c.55 0 1-.45 1-1c0-5.51-4.49-10-10-10" />
-</svg> <b>Москва: </b>
+</svg> ~/wttr</p>
+<p className='mt-1'><b>Москва: </b>
           {kind === 'error' && <span className="">не удалось получить данные с wttr.in</span>}
           {weather && (
             <span className="">
-              <i className={iconClass(weather?.code ?? null)} aria-hidden="true" /> {formatTemp(weather.temp)}, {weather.description.toLowerCase()}
+              <BoxIcon {...iconFor(weather?.code ?? null)} /> {formatTemp(weather.temp)}, {weather.description.toLowerCase()}
             </span>
           )}
         </p>

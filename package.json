@@ -1,7 +1,7 @@
 {
   "name": "snoops",
   "type": "module",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -12,6 +12,7 @@
     "@astrojs/node": "^11.1.9",
     "@astrojs/react": "^7.1.2",
     "@astrojs/sitemap": "^3.7.4",
+    "@boxicons/js": "^1.0.1",
     "@fontsource-variable/geist": "^5.2.8",
     "@fontsource-variable/geist-mono": "^5.2.7",
     "@fontsource-variable/onest": "^5.3.1",

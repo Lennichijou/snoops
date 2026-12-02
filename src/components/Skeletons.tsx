@@ -51,7 +51,7 @@ export const GitHubSkeleton = () => (
         {Array.from({ length: WEEKS }, (_, week) => (
           <div key={week} className="flex min-w-0 flex-1 flex-col gap-1 sm:gap-0.75">
             {Array.from({ length: DAYS_PER_WEEK }, (_, day) => (
-              <SkeletonBar key={day} className="w-full aspect-square rounded-4xl" />
+              <SkeletonBar key={day} className="w-full aspect-square rounded-xs" />
             ))}
           </div>
         ))}
