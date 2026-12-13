@@ -1,6 +1,9 @@
 FROM node:22.23-alpine AS builder
 WORKDIR /app
 
+ARG COMMIT_HASH
+ENV COMMIT_HASH=$COMMIT_HASH
+
 COPY package.json package-lock.json ./
 
 RUN npm install --package-lock-only --no-audit --no-fund \

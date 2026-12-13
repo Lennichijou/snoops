@@ -23,6 +23,7 @@ export default defineConfig({
     plugins: [tailwindcss()],
     define: {
       'import.meta.env.BUILD_TIME': JSON.stringify(new Date().toISOString()),
+      'import.meta.env.COMMIT_HASH': JSON.stringify(process.env.COMMIT_HASH || 'unknown'),
     },
   },
 
