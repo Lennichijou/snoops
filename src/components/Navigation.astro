@@ -1,55 +1,35 @@
 ---
 const { links = [
   { href: '/', label: '/главная' },
+  { href: '/cv', label: '/резюме' }
 ] } = Astro.props;
 ---
 
+
 <nav class="">
-  <div class="container mx-auto px-4">
-    <div class="flex justify-between items-center h-16">
-      <button class="md:hidden text-2xl focus:outline-none" id="menu-btn" aria-label="Меню">
-        <i class="fas fa-bars" id="menu-icon"></i>
-      </button>
-      <ul class="hidden md:flex space-x-6">
-        {links.map((link: { href: string | URL | null | undefined; label: unknown; }) => (
-          <li>
-            <a href={link.href} class="">
-              {link.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
+  <input type="checkbox" id="nav-toggle" class="peer hidden" />
 
-    <div class="hidden md:hidden pb-4" id="mobile-menu">
-      <ul class="flex flex-col space-y-2">
-        {links.map((link: { href: string | URL | null | undefined; label: unknown; }) => (
-          <li>
-            <a href={link.href} class="block py-2">
-              {link.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </div>
+  <label for="nav-toggle" aria-label="Открыть меню"
+    class="relative z-60 sm:hidden koito rounded-4xl p-3 border-2 cursor-pointer w-fit peer-checked:hidden peer-checked:fixed peer-checked:top-4 peer-checked:left-4">
+    <i class="bx bx-menu text-2xl block"></i>
+  </label>
+  <label for="nav-toggle" aria-label="Закрыть меню"
+    class="relative z-60 sm:hidden koito rounded-4xl p-3 border-2 cursor-pointer w-fit hidden peer-checked:block peer-checked:fixed peer-checked:top-4 peer-checked:left-4">
+    <i class="bx bx-x text-2xl block"></i>
+  </label>
+
+  <ul class="hidden peer-checked:flex sm:flex flex-col sm:flex-row gap-2
+    peer-checked:fixed peer-checked:inset-0 peer-checked:z-50 peer-checked:bg-zinc-900 peer-checked:p-4
+    peer-checked:items-center peer-checked:justify-center
+    sm:static sm:z-auto sm:bg-transparent sm:p-0 sm:items-stretch sm:justify-start">
+    {links.map((link: { href: string | URL | null | undefined; label: unknown; }) => (
+      <li>
+        <a href={link.href} class="no-underline text-xl sm:text-xs gap-2">
+          <div class="transition sm:p-4 sm:rounded-4xl sm:border-2 sm:border-zinc-100 sm:text-zinc-100 sm:hover:bg-zinc-100 sm:hover:text-zinc-900 sm:focus:bg-zinc-100 sm:focus:text-zinc-900">
+          {link.label}
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
 </nav>
-
-<script is:inline>
-  document.addEventListener('DOMContentLoaded', () => {
-    const menuBtn = document.getElementById('menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const menuIcon = document.getElementById('menu-icon');
-
-    if (menuBtn && mobileMenu && menuIcon) {
-      menuBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
-        if (mobileMenu.classList.contains('hidden')) {
-          menuIcon.className = 'fas fa-bars';
-        } else {
-          menuIcon.className = 'fas fa-times';
-        }
-      });
-    }
-  });
-</script>

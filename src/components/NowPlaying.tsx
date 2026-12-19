@@ -73,7 +73,7 @@ const NowPlaying = () => {
 
   return (
       <a href={KOITO_URL} target="_blank" rel="noreferrer" className="no-underline">
-    <div className="rounded-4xl p-4 transition-transform koito">
+    <div className="rounded-4xl p-4 bg-zinc-900 transition-transform koito">
       <p className='text-xs opacity-60'>
         <svg xmlns="http://www.w3.org/2000/svg" width="1.25em" height="1.25em" viewBox="0 0 512 512" className='icon-stuff'>
 	<path d="M0 0h512v512H0z" fill="none" />

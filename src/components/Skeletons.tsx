@@ -41,7 +41,7 @@ const WEEKS = 53;
 const DAYS_PER_WEEK = 7;
 
 export const GitHubSkeleton = () => (
-  <Frame className="rounded-4xl p-4 border-2 min-w-0">
+  <Frame className="rounded-4xl p-4 border-2 bg-zinc-900 min-w-0">
     <TitleLine className="w-48" />
     <p className="mt-1 text-[11px] leading-snug opacity-60 sm:text-xs min-h-[1.6em]">
       <SkeletonBar className="h-[0.9em] w-2/3" />
@@ -71,18 +71,16 @@ export const GitHubSkeleton = () => (
 
 export const NowPlayingSkeleton = () => (
   <a href={KOITO_URL} target="_blank" rel="noreferrer" className="no-underline">
-    <Frame className="rounded-4xl p-4 transition-transform koito">
-      <TitleLine className="w-40" />
+    <Frame className="rounded-4xl p-4 bg-zinc-900 transition-transform koito">
       <p>
         <SkeletonBar className="h-[1em] w-1/2" />
       </p>
-      <FootLine className="" width="w-28" />
     </Frame>
   </a>
 );
 
 export const MoscowClockSkeleton = () => (
-  <Frame className="rounded-4xl p-4 border-2 min-w-0">
+  <Frame className="rounded-4xl p-4 border-2 bg-zinc-900 min-w-0">
     <TitleLine className="w-24" />
     <p>
       <SkeletonBar className="h-[1em] w-40" />
@@ -94,7 +92,7 @@ export const MoscowClockSkeleton = () => (
 );
 
 export const MoscowWeatherSkeleton = () => (
-  <Frame className="rounded-4xl p-4 border-2 min-w-0 transition-transform">
+  <Frame className="rounded-4xl p-4 border-2 bg-zinc-900 min-w-0 transition-transform">
     <TitleLine className="w-40" />
     <p className="">
       <SkeletonBar className="h-[1em] w-3/4" />

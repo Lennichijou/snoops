@@ -1,0 +1,59 @@
+title: Резюме / CV
+name: Леонид Пахомов
+jobtitle: Инженер-программист / Software Engineer
+contact:
+  - type: Электропочта
+    icon: bx bx-envelope
+    text: hello/at/lenny/dot/wtf
+  - type: GitHub
+    icon: si-fit si-github
+    text: github.com/Lennichijou
+    link: https://github.com/Lennichijou
+  - type: Telegram
+    icon: si-fit si-telegram
+    text: t.me/Lenhardt
+    link: https://t.me/Lenhardt
+education:
+  - university: НИУ МИЭТ
+    duration: 2026 → 2028
+    location: Зеленоград, Москва, Россия
+    major: Магистратура - Информатика и вычислительная техника
+  - university: НИУ МИЭТ
+    duration: 2022 → 2026
+    location: Зеленоград, Москва, Россия
+    major: Бакалавриат - Электроника и наноэлектроника
+skills:
+  - title: Языки
+    items: Python, C/C++, Tcl, JavaScript/TypeScript
+  - title: Библиотеки/фреймворки/технологии/инструменты
+    items: HTML, CSS, Node.js, React, Aiogram, BeautifulSoup, Astro, Tailwind, Bootstrap, SQLite, Docker, Git, Linux, Caddy
+experience:
+  - title: Инженер-программист
+    duration: Апрель 2025 - н.в.
+    company: НИУ МИЭТ / АО "МНТЦ МИЭТ"
+    description: |
+      Разработка программы для логического ресинтеза и оптимизации сверхбольших интегральных схем
+      - Внедрение поддержки Tcl C API и инструмента для статического временного анализа схем
+      - Написание вспомогательных программных сценариев для автоматизации процедуры логического ресинтеза и получения результатов работы
+      Стэк: C/C++, Tcl, Python.
+projects:
+  - name: borqbot
+    description: |
+      Телеграм-бот, пересылающий цитаты/комиксы из Цитатника Рунета.
+      Стэк: Python, Aiogram, BeautifulSoup, SQLite.
+    url: https://github.com/Lennichijou/borqbot
+  - name: snoops
+    description: |
+      Проект личного сайта.
+      Стэк: Node.js, Astro, Tailwind, React, HTML, CSS, JavaScript/TypeScript.
+    url: https://github.com/Lennichijou/snoops
+  - name: snakefetch
+    description: |
+      Консольная утилита для вывода информации о системе (Linux/Windows).
+      Стэк: Python.
+    url: https://github.com/Lennichijou/snakefetch
+languages:
+  - name: Русский
+    proficiency: native
+  - name: English
+    proficiency: B1-B2

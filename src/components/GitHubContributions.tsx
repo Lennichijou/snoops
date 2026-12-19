@@ -118,7 +118,7 @@ const GitHubContributions = () => {
   }
 
   return (
-    <div className="rounded-4xl p-4 border-2 min-w-0">
+    <div className="rounded-4xl p-4 border-2 bg-zinc-900 min-w-0">
       <p className='text-xs opacity-60'>
         <svg xmlns="http://www.w3.org/2000/svg" width="1.25em" height="1.25em" viewBox="0 0 24 24" className='icon-stuff'>
 	        <path d="M0 0h24v24H0z" fill="none" />

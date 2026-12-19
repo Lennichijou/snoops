@@ -7,8 +7,6 @@ const tailwindVersion: string = pkg.devDependencies?.["@tailwindcss/vite"] || 'u
 import CurrentYear from './Year'
 ---
 <div class="opacity-75 text-sm">
-    <p>Электропочта: <code>hello [собачка] lenny [точка] wtf</code>.</p>
-    <p>Копирайт гыгыгы <CurrentYear />.</p>
     <p>v{projectVersion} (commit {import.meta.env.COMMIT_HASH}).</p>
     <p>
         Made with <a href="https://astro.build/" target="_blank" class="">
@@ -17,4 +15,5 @@ import CurrentYear from './Year'
             <i class="devicon-tailwindcss-plain"></i> Tailwind <small>{tailwindVersion.slice(1)}</small>
         </a>.
     </p>
+    <p>Копирайт гыгыгы <CurrentYear />.</p>
 </div>
