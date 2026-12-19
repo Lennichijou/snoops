@@ -9,7 +9,6 @@ const cv = parse(cvRaw);
 
 interface Contact {
   type?: string;
-  icon?: string;
   text: string;
   link?: string;
 }
@@ -90,16 +89,16 @@ const languages: Language[] = cv.languages ?? [];
       <div class="min-w-0 sm:w-40 shrink-0">
         <p class="font-bold">Контакты</p>
       </div>
-      <div class="min-w-0 flex-1 my-1 sm:my-0">
+      <div class="min-w-0 flex-1 my-1 ">
         <ul class="flex flex-col gap-1 list-none p-0 m-0">
           {contacts.map((contact: Contact) => (
             <li>
-              <p class="opacity-75 uppercase text-xs "><i class={contact.icon ?? "bx bx-info-circle"}></i> {contact.type ? <>{contact.type}:</> : null}</p>
-              <p class="mb-2">
+              <p class="opacity-75 uppercase text-xs ">{contact.type ? <>{contact.type}:</> : null}</p>
+              <p class="mb-2"><code>
               {contact.link
                 ? <> <a href={contact.link} target="_blank">{contact.text}</a></>
                 : <>{contact.text}</>}
-              </p>
+              </code></p>
             </li>
           ))}
         </ul>
@@ -147,13 +146,13 @@ const languages: Language[] = cv.languages ?? [];
       <div class="min-w-0 sm:w-40 shrink-0">
         <p class="font-bold">Навыки</p>
       </div>
-      <div class="min-w-0 flex-1 my-1 sm:my-0">
+      <div class="min-w-0 flex-1 my-1">
         {skills.map((group: SkillGroup) => {
           const items = group.items.split(",").map((s: string) => s.trim());
           return (
             <div>
-              <p class="opacity-75 uppercase text-xs mt-2">{group.title}:</p>
-              <p class="mb-1">
+              <p class="opacity-75 uppercase text-xs">{group.title}:</p>
+              <p class="mb-2">
                 {items.map((item: string, i: number) => (
                   <>{item}{i < items.length - 1 ? <span class="opacity-50 mx-0.5"> · </span> : null}</>
                 ))}

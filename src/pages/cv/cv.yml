@@ -3,14 +3,11 @@ name: Леонид Пахомов
 jobtitle: Инженер-программист / Software Engineer
 contact:
   - type: Электропочта
-    icon: bx bx-envelope
     text: hello/at/lenny/dot/wtf
   - type: GitHub
-    icon: si-fit si-github
     text: github.com/Lennichijou
     link: https://github.com/Lennichijou
   - type: Telegram
-    icon: si-fit si-telegram
     text: t.me/Lenhardt
     link: https://t.me/Lenhardt
 education:
