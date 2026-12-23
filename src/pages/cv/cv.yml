@@ -37,20 +37,20 @@ projects:
   - name: borqbot
     description: |
       Телеграм-бот, пересылающий цитаты/комиксы из Цитатника Рунета.
-      Стэк: Python, Aiogram, BeautifulSoup, SQLite.
+    stack: Python, Aiogram, BeautifulSoup, SQLite
     url: https://github.com/Lennichijou/borqbot
   - name: snoops
     description: |
       Проект личного сайта.
-      Стэк: Node.js, Astro, Tailwind, React, HTML, CSS, JavaScript/TypeScript.
+    stack: Node.js, Astro, Tailwind, React, HTML, CSS, JavaScript/TypeScript
     url: https://github.com/Lennichijou/snoops
   - name: snakefetch
     description: |
       Консольная утилита для вывода информации о системе (Linux/Windows).
-      Стэк: Python.
+    stack: Python
     url: https://github.com/Lennichijou/snakefetch
 languages:
   - name: Русский
     proficiency: native
   - name: English
-    proficiency: B1-B2
+    proficiency: B2

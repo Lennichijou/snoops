@@ -11,6 +11,25 @@ const { title } = Astro.props;
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    <script is:inline>
+      (() => {
+        const applyTheme = () => {
+          try {
+            document.documentElement.classList.toggle('light', localStorage.getItem('theme') === 'light');
+          } catch {}
+        };
+        applyTheme();
+        document.addEventListener('astro:after-swap', applyTheme);
+        document.addEventListener('click', (event) => {
+          const toggle = event.target instanceof Element && event.target.closest('#theme-toggle');
+          if (!toggle) return;
+          const light = document.documentElement.classList.toggle('light');
+          try {
+            localStorage.setItem('theme', light ? 'light' : 'dark');
+          } catch {}
+        });
+      })();
+    </script>
     <ClientRouter />
   </head>
   <body class="animate-fade-up">

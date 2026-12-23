@@ -115,12 +115,12 @@ const MoscowWeather = () => {
   if (kind === 'loading') return <MoscowWeatherSkeleton />;
 
   return (
-      <div className="rounded-4xl p-4 border-2 bg-zinc-900 min-w-0 transition-transform">
-        <p className="text-xs opacity-60">
+      <div className="rounded-4xl p-4 border-2 shadow-md bg-zinc-900 min-w-0 transition-transform">
+        <p className="text-xs opacity-60"><code>
           <svg xmlns="http://www.w3.org/2000/svg" width="1.25em" height="1.25em" viewBox="0 0 24 24" className="icon-stuff">
 	<path d="M0 0h24v24H0z" fill="none" />
 	<path fill="currentColor" d="M12 2C6.49 2 2 6.49 2 12c0 .55.45 1 1 1h8v6c0 1.65 1.35 3 3 3s3-1.35 3-3v-1h-2v1c0 .55-.45 1-1 1s-1-.45-1-1v-6h8c.55 0 1-.45 1-1c0-5.51-4.49-10-10-10" />
-</svg> ~/wttr</p>
+</svg> ~/wttr</code></p>
 <p className='mt-1'><b>Москва: </b>
           {kind === 'error' && <span className="">не удалось получить данные с wttr.in</span>}
           {weather && (

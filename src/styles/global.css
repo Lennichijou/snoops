@@ -2,12 +2,41 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 @import "@fontsource-variable/onest";
+@import '@fontsource-variable/geist';
 @import "@fontsource-variable/geist-mono";
 @import "devicon/devicon.min.css";
 @import "boxicons/css/boxicons.min.css";
 
 @theme {
   --animate-fade-up: fade-up 0.4s ease-out;
+}
+
+:root {
+  --dot-color: rgb(255 255 255 / 0.1);
+}
+
+html.light {
+  --color-zinc-100: oklch(21% 0.006 285.885);
+  --color-zinc-200: oklch(27.4% 0.006 286.033);
+  --color-zinc-300: oklch(37% 0.013 285.805);
+  --color-zinc-400: oklch(44.2% 0.017 285.786);
+  --color-zinc-600: oklch(70.5% 0.015 286.067);
+  --color-zinc-700: oklch(87.1% 0.006 286.286);
+  --color-zinc-800: oklch(92% 0.004 286.32);
+  --color-zinc-900: oklch(96.7% 0.001 286.375);
+  --dot-color: rgba(24, 24, 27, 0.3);
+}
+
+html .theme-icon-sun {
+  display: none;
+}
+
+html.light .theme-icon-sun {
+  display: inline-block;
+}
+
+html.light .theme-icon-moon {
+  display: none;
 }
 
 .icon-stuff {
@@ -67,6 +96,10 @@
   .intro-reveal > *:nth-child(6) {
     animation-delay: 0.4s;
   }
+
+  .intro-reveal > *:nth-child(7) {
+    animation-delay: 0.48s;
+  }
 }
 
 @layer utilities {
@@ -74,7 +107,7 @@
     animation: var(--animate-fade-up);
   }
   .dot-bg {
-    background-image: radial-gradient(circle, rgb(255 255 255 / 0.08) 1px, transparent 1px);
+    background-image: radial-gradient(circle, var(--dot-color) 1px, transparent 1px);
     background-size: 24px 24px;
     background-attachment: fixed;
   }
@@ -88,7 +121,7 @@ html {
   scrollbar-gutter: stable;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-  font-family: 'Onest Variable';
+  font-family: 'Geist Variable';
   @apply text-zinc-100 bg-zinc-900 font-normal;
 }
 

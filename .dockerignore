@@ -1,8 +1,14 @@
 node_modules
 dist
-.env
+.astro
+.env*
 .git
 .gitignore
+.vscode
+.idea
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 README.md
 docker-compose.yml
 Caddyfile

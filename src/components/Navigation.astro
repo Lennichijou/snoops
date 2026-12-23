@@ -6,7 +6,7 @@ const { links = [
 ---
 
 
-<nav class="">
+<nav class="flex items-center justify-between gap-2">
   <input type="checkbox" id="nav-toggle" class="peer hidden" />
 
   <label for="nav-toggle" aria-label="Открыть меню"
@@ -32,4 +32,13 @@ const { links = [
       </li>
     ))}
   </ul>
+  <button
+    id="theme-toggle"
+    type="button"
+    aria-label="Переключить светлую и тёмную тему"
+    class="koito relative z-60 shrink-0 rounded-4xl p-3 cursor-pointer"
+  >
+    <i class="bx bx-moon text-xl theme-icon-moon"></i>
+    <i class="bx bx-sun text-xl theme-icon-sun"></i>
+  </button>
 </nav>
