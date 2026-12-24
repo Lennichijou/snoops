@@ -28,19 +28,11 @@ import Navigation from "../components/Navigation.astro"
     </div>
   </div>
 </Card>
-<div class="min-w-0 m-1">
 <GitHubContributions client:visible={{ rootMargin: '300px' }} />
-</div>
-<div class="min-w-0 m-1">
 <NowPlaying client:visible={{ rootMargin: '300px' }} />
-</div>
 <div class="flex flex-col sm:flex-row gap-1 my-auto">
-<div class="min-w-0 flex-1 m-1">
 <MoscowClock client:visible={{ rootMargin: '300px' }} />
-</div>
-<div class="min-w-0 flex-1 m-1">
 <MoscowWeather client:visible={{ rootMargin: '300px' }} />
-</div>
 </div>
 
 <div class="min-w-0 m-1">

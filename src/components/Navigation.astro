@@ -25,7 +25,7 @@ const { links = [
     {links.map((link: { href: string | URL | null | undefined; label: unknown; }) => (
       <li>
         <a href={link.href} class="no-underline text-xl sm:text-xs gap-2">
-          <div class="transition sm:p-4 sm:rounded-4xl sm:border-2 sm:border-zinc-100 sm:text-zinc-100 sm:hover:bg-zinc-100 sm:hover:text-zinc-900 sm:focus:bg-zinc-100 sm:focus:text-zinc-900">
+          <div class="transition bg-zinc-900 shadow-md sm:p-4 sm:rounded-4xl sm:border-2 sm:border-zinc-100 sm:text-zinc-100 sm:hover:bg-zinc-100 sm:hover:text-zinc-900 sm:focus:bg-zinc-100 sm:focus:text-zinc-900">
           {link.label}
           </div>
         </a>
@@ -36,7 +36,7 @@ const { links = [
     id="theme-toggle"
     type="button"
     aria-label="Переключить светлую и тёмную тему"
-    class="koito relative z-60 shrink-0 rounded-4xl p-3 cursor-pointer"
+    class="koito relative z-60 shrink-0 rounded-4xl p-3 cursor-pointer bg-zinc-900 shadow-md"
   >
     <i class="bx bx-moon text-xl theme-icon-moon"></i>
     <i class="bx bx-sun text-xl theme-icon-sun"></i>

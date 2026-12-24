@@ -1,4 +1,6 @@
-import type { ReactNode } from 'react';
+import { Card } from './Card';
+import { CardLink } from './CardLink';
+import { ICON_CLOCK, ICON_GITHUB, ICON_KOITO, ICON_WEATHER } from './icons';
 
 const KOITO_URL = "https://koito.lenny.wtf";
 
@@ -11,28 +13,6 @@ export const SkeletonBar = ({ className = 'w-24' }: BarProps) => (
     aria-hidden="true"
     className={`inline-block rounded-4xl bg-current opacity-20 motion-safe:animate-pulse ${className}`}
   />
-);
-
-type FrameProps = {
-  /** Same root classes the real widget uses. */
-  className: string;
-  children: ReactNode;
-};
-
-const Frame = ({ className, children }: FrameProps) => (
-  <div className={className} role="status" aria-busy="true">
-    {children}
-  </div>
-);
-
-/** Mirrors the widgets' title line: <p class="text-xs opacity-60"><code>icon ~/name</code></p> */
-const TitleLine = ({ width = 'w-44' }: { width?: string }) => (
-  <p className="text-xs opacity-60">
-    <code className="inline-flex items-center gap-1">
-      <SkeletonBar className="h-[1.25em] w-[1.25em] rounded-xs" />
-      <SkeletonBar className={`h-[1em] ${width}`} />
-    </code>
-  </p>
 );
 
 /** Mirrors the widgets' footer: <p><small class="opacity-60">Powered by …</small></p> */
@@ -49,8 +29,7 @@ const DAYS_PER_WEEK = 7;
 const LEVEL_SQUARES = 5;
 
 export const GitHubSkeleton = () => (
-  <Frame className="rounded-4xl p-4 border-2 shadow-md bg-zinc-900 min-w-0">
-    <TitleLine width="w-28" />
+  <Card label="~/github_activity" icon={ICON_GITHUB} busy>
     <p className="mt-1 min-h-[1.6em]">
       <SkeletonBar className="h-[1em] w-1/2" />
     </p>
@@ -73,23 +52,19 @@ export const GitHubSkeleton = () => (
       </div>
     </div>
     <FootLine width="w-1/2" />
-  </Frame>
+  </Card>
 );
 
 export const NowPlayingSkeleton = () => (
-  <a href={KOITO_URL} target="_blank" rel="noreferrer" className="no-underline">
-    <Frame className="rounded-4xl p-4 bg-zinc-900 shadow-md transition-transform koito">
-      <TitleLine width="w-14" />
-      <p className="mt-1">
-        <SkeletonBar className="h-[1em] w-3/4" />
-      </p>
-    </Frame>
-  </a>
+  <CardLink label="~/koito" icon={ICON_KOITO} href={KOITO_URL} viewBox="0 0 512 512" className="koito" busy>
+    <p className="mt-1">
+      <SkeletonBar className="h-[1em] w-3/4" />
+    </p>
+  </CardLink>
 );
 
 export const MoscowClockSkeleton = () => (
-  <Frame className="rounded-4xl p-4 border-2 shadow-md bg-zinc-900 min-w-0">
-    <TitleLine width="w-24" />
+  <Card label="~/current_time" icon={ICON_CLOCK} wrapperClassName="flex-1" busy>
     <p className="mt-1">
       <SkeletonBar className="h-[1em] w-20" />
     </p>
@@ -101,12 +76,11 @@ export const MoscowClockSkeleton = () => (
     <small className="opacity-60">
       <SkeletonBar className="h-[0.9em] w-24" />
     </small>
-  </Frame>
+  </Card>
 );
 
 export const MoscowWeatherSkeleton = () => (
-  <Frame className="rounded-4xl p-4 border-2 shadow-md bg-zinc-900 min-w-0 transition-transform">
-    <TitleLine width="w-10" />
+  <Card label="~/wttr" icon={ICON_WEATHER} wrapperClassName="flex-1" busy>
     <p className="mt-1">
       <SkeletonBar className="h-[1em] w-1/2" />
     </p>
@@ -116,5 +90,5 @@ export const MoscowWeatherSkeleton = () => (
       </small>
     </p>
     <FootLine className="" width="w-28" />
-  </Frame>
+  </Card>
 );

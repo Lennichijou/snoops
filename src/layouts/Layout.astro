@@ -1,5 +1,6 @@
 ---
 import Navigation from "../components/Navigation.astro";
+import Snowfall from "../components/Snowfall.astro";
 import ClientRouter from "astro/components/ClientRouter.astro";
 import "../styles/global.css"
 const { title } = Astro.props;
@@ -33,6 +34,7 @@ const { title } = Astro.props;
     <ClientRouter />
   </head>
   <body class="animate-fade-up">
+    <Snowfall />
     <main class="w-full max-w-4xl justify-self-center">
       <div class="flex min-h-[calc(100dvh-5.5rem)] flex-col  gap-4">
       <Navigation />

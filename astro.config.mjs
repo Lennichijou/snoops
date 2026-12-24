@@ -22,7 +22,7 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
     define: {
-      'import.meta.env.BUILD_TIME': JSON.stringify(new Date().toLocaleDateString()),
+      'import.meta.env.BUILD_TIME': JSON.stringify(new Date().toLocaleDateString("en-GB")),
       'import.meta.env.COMMIT_HASH': JSON.stringify(process.env.COMMIT_HASH || 'unknown'),
       'import.meta.env.KOITO_URL': JSON.stringify('https://koito.lenny.wtf'),
     },
