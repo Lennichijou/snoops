@@ -23,7 +23,7 @@ skills:
   - title: Языки
     items: Python, C/C++, Tcl, JavaScript/TypeScript
   - title: Библиотеки/фреймворки/технологии/инструменты
-    items: HTML, CSS, Node.js, React, Aiogram, BeautifulSoup, Astro, Tailwind, Bootstrap, SQLite, Docker, Git, Linux, Caddy
+    items: [HTML, CSS, Node.js, React, Aiogram, BeautifulSoup, Astro, Tailwind, Bootstrap, SQLite, Docker, Git, Linux, Caddy]
 experience:
   - title: Инженер-программист
     duration: Апрель 2025 - н.в.
@@ -37,17 +37,17 @@ projects:
   - name: borqbot
     description: |
       Телеграм-бот, пересылающий цитаты/комиксы из Цитатника Рунета.
-    stack: Python, Aiogram, BeautifulSoup, SQLite
+    stack: [Python, Aiogram, BeautifulSoup, SQLite]
     url: https://github.com/Lennichijou/borqbot
   - name: snoops
     description: |
       Проект личного сайта.
-    stack: Node.js, Astro, Tailwind, React, HTML, CSS, JavaScript/TypeScript
+    stack: [Node.js, Astro, Tailwind, React, HTML, CSS, JavaScript/TypeScript]
     url: https://github.com/Lennichijou/snoops
   - name: snakefetch
     description: |
       Консольная утилита для вывода информации о системе (Linux/Windows).
-    stack: Python
+    stack: [Python]
     url: https://github.com/Lennichijou/snakefetch
 languages:
   - name: Русский

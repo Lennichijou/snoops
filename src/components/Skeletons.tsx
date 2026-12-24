@@ -25,26 +25,34 @@ const Frame = ({ className, children }: FrameProps) => (
   </div>
 );
 
-const TitleLine = ({ className = 'w-44' }: BarProps) => (
-  <p>
-    <SkeletonBar className={`h-[1.5em] align-middle ${className}`} />
+/** Mirrors the widgets' title line: <p class="text-xs opacity-60"><code>icon ~/name</code></p> */
+const TitleLine = ({ width = 'w-44' }: { width?: string }) => (
+  <p className="text-xs opacity-60">
+    <code className="inline-flex items-center gap-1">
+      <SkeletonBar className="h-[1.25em] w-[1.25em] rounded-xs" />
+      <SkeletonBar className={`h-[1em] ${width}`} />
+    </code>
   </p>
 );
 
-const FootLine = ({ className = 'mt-2', width = 'w-3/4' }: { className?: string; width?: string }) => (
+/** Mirrors the widgets' footer: <p><small class="opacity-60">Powered by …</small></p> */
+const FootLine = ({ className = 'mt-2', width = 'w-1/2' }: { className?: string; width?: string }) => (
   <p className={className}>
-    <SkeletonBar className={`h-[0.9em] ${width}`} />
+    <small className="opacity-60">
+      <SkeletonBar className={`h-[0.9em] ${width}`} />
+    </small>
   </p>
 );
 
 const WEEKS = 53;
 const DAYS_PER_WEEK = 7;
+const LEVEL_SQUARES = 5;
 
 export const GitHubSkeleton = () => (
-  <Frame className="rounded-4xl p-4 border-2 bg-zinc-900 min-w-0">
-    <TitleLine className="w-48" />
-    <p className="mt-1 text-[11px] leading-snug opacity-60 sm:text-xs min-h-[1.6em]">
-      <SkeletonBar className="h-[0.9em] w-2/3" />
+  <Frame className="rounded-4xl p-4 border-2 shadow-md bg-zinc-900 min-w-0">
+    <TitleLine width="w-28" />
+    <p className="mt-1 min-h-[1.6em]">
+      <SkeletonBar className="h-[1em] w-1/2" />
     </p>
     <div className="mt-2 min-w-0">
       <div className="flex gap-px mt-1 sm:mt-0 sm:gap-0.75">
@@ -57,46 +65,56 @@ export const GitHubSkeleton = () => (
         ))}
       </div>
       <div className="flex items-center gap-1 mt-2 text-[10px]">
-        <SkeletonBar className="h-[1.5em] w-12" />
-        <SkeletonBar className="h-2.5 w-2.5 rounded-4xl" />
-        <SkeletonBar className="h-2.5 w-2.5 rounded-4xl" />
-        <SkeletonBar className="h-2.5 w-2.5 rounded-4xl" />
-        <SkeletonBar className="h-2.5 w-2.5 rounded-4xl" />
-        <SkeletonBar className="h-[1.5em] w-12" />
+        <SkeletonBar className="h-[1em] w-9" />
+        {Array.from({ length: LEVEL_SQUARES }, (_, level) => (
+          <SkeletonBar key={level} className="h-2.5 w-2.5 rounded-xs" />
+        ))}
+        <SkeletonBar className="h-[1em] w-9" />
       </div>
     </div>
-    <FootLine />
+    <FootLine width="w-1/2" />
   </Frame>
 );
 
 export const NowPlayingSkeleton = () => (
   <a href={KOITO_URL} target="_blank" rel="noreferrer" className="no-underline">
-    <Frame className="rounded-4xl p-4 bg-zinc-900 transition-transform koito">
-      <p>
-        <SkeletonBar className="h-[1em] w-1/2" />
+    <Frame className="rounded-4xl p-4 bg-zinc-900 shadow-md transition-transform koito">
+      <TitleLine width="w-14" />
+      <p className="mt-1">
+        <SkeletonBar className="h-[1em] w-3/4" />
       </p>
     </Frame>
   </a>
 );
 
 export const MoscowClockSkeleton = () => (
-  <Frame className="rounded-4xl p-4 border-2 bg-zinc-900 min-w-0">
-    <TitleLine className="w-24" />
+  <Frame className="rounded-4xl p-4 border-2 shadow-md bg-zinc-900 min-w-0">
+    <TitleLine width="w-24" />
+    <p className="mt-1">
+      <SkeletonBar className="h-[1em] w-20" />
+    </p>
     <p>
-      <SkeletonBar className="h-[1em] w-40" />
+      <small>
+        <SkeletonBar className="h-[0.9em] w-32" />
+      </small>
     </p>
     <small className="opacity-60">
-      <SkeletonBar className="h-[0.9em] w-28" />
+      <SkeletonBar className="h-[0.9em] w-24" />
     </small>
   </Frame>
 );
 
 export const MoscowWeatherSkeleton = () => (
-  <Frame className="rounded-4xl p-4 border-2 bg-zinc-900 min-w-0 transition-transform">
-    <TitleLine className="w-40" />
-    <p className="">
-      <SkeletonBar className="h-[1em] w-3/4" />
+  <Frame className="rounded-4xl p-4 border-2 shadow-md bg-zinc-900 min-w-0 transition-transform">
+    <TitleLine width="w-10" />
+    <p className="mt-1">
+      <SkeletonBar className="h-[1em] w-1/2" />
     </p>
-    <FootLine className="" width="w-32" />
+    <p>
+      <small>
+        <SkeletonBar className="h-[0.9em] w-3/4" />
+      </small>
+    </p>
+    <FootLine className="" width="w-28" />
   </Frame>
 );

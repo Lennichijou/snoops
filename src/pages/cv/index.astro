@@ -4,7 +4,6 @@ import Footer from "../../components/Footer.astro";
 import Card from "../../components/Card.astro";
 import { parse } from "yaml";
 import cvRaw from "./cv.yml?raw";
-import ProjectCard from "../../components/ProjectCard.astro";
 
 const cv = parse(cvRaw);
 
@@ -23,20 +22,20 @@ interface Education {
 
 interface SkillGroup {
   title: string;
-  items: string;
+  items: string | string[];
 }
 
 interface Experience {
   title: string;
   duration?: string;
   company?: string;
-  description?: string | string[];
+  description?: string;
 }
 
 interface Project {
   name: string;
   description?: string;
-  stack?: string;
+  stack?: string[];
   url?: string;
 }
 
@@ -53,7 +52,7 @@ const projects: Project[] = cv.projects ?? [];
 const languages: Language[] = cv.languages ?? [];
 ---
 
-<Layout title="Резюме / CV">
+<Layout title={cv.title}>
 
 <div class="flex min-h-[calc(100dvh-5.5rem)] flex-col justify-center gap-4">
 <div class="container flex flex-col w-full mx-auto gap-1 min-w-0 intro-reveal">
@@ -120,7 +119,7 @@ const languages: Language[] = cv.languages ?? [];
     </div>
     <div class="min-w-0 flex-1 my-1">
       {skills.map((group: SkillGroup) => {
-        const items = group.items.split(",").map((s: string) => s.trim());
+        const items = Array.isArray(group.items) ? group.items : group.items.split(",").map((s: string) => s.trim());
         return (
           <div>
             <p class="opacity-75 uppercase text-xs">{group.title}</p>
@@ -149,11 +148,7 @@ const languages: Language[] = cv.languages ?? [];
             <p>{job.title}</p>
             <small class="opacity-75">{job.duration}</small>
             {job.description
-              ? (Array.isArray(job.description)
-                ? <ul class="mt-1 mb-0 list-disc pl-5 space-y-1 text-sm">{job.description.map((item: string) => <li>{item}</li>)}</ul>
-                : job.description.includes("\n")
-                  ? <p class="mt-1 mb-0 text-sm whitespace-pre-line">{job.description.trim()}</p>
-                  : <p class="mt-1 mb-0 text-sm">{job.description}</p>)
+              ? <p class="mt-1 mb-0 text-sm whitespace-pre-line">{job.description.trim()}</p>
               : null}
           </div>
         ))}
@@ -170,7 +165,7 @@ const languages: Language[] = cv.languages ?? [];
     <div class="min-w-0 flex-1 my-1 sm:my-0">
       <div class="flex flex-col gap-3">
         {projects.map((project: Project) => {
-          const techs = project.stack?.split(",").map((tech: string) => tech.trim()) ?? [];
+          const techs = project.stack ?? [];
           return (
             <div>
               {project.url ? <a href={project.url} target="_blank">{project.name}</a> : <span class="font-medium">{project.name}</span>}
