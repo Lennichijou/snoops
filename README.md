@@ -79,4 +79,3 @@ docker build --build-arg COMMIT_HASH=$(git rev-parse --short HEAD) -t snoops .
 docker run -p 4321:4321 snoops
 ```
 
-`Caddyfile` — пример обратного прокси с security-заголовками и JSON-логами.
