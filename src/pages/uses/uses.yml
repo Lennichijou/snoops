@@ -1,0 +1,37 @@
+devices:
+  - type: Основной ПК
+    name: lenny@desktop
+    components:
+      - type: Матплата
+        name: GIGABYTE B650M GAMING WIFI
+      - type: CPU
+        name: AMD Ryzen™ 5 7500F
+      - type: SSD
+        name: Kingston KC3000 1TB M.2 NVMe™
+      - type: HDD
+        name: Seagate BarraCuda 2TB
+      - type: RAM
+        name: ADATA XPG Lancer Blade 32GB DDR5
+      - type: GPU
+        name: Nvidia GeForce RTX 5060 Ti 16GB
+      - type: Монитор
+        name: 'Xiaomi A24i 2026 23.8" 144Hz 1920x1080'
+      - type: Монитор
+        name: 'Xiaomi A22i 21.45" 75Hz 1920x1080'
+      - type: Клавиатура
+        name: AJAZZ AK820 Wired Version Mechanical Keyboard
+      - type: Мышь
+        name: Logitech G102 LIGHTSYNC
+  - type: Ноутбук
+    name: lenny@vivobook
+    components:
+      - type: Модель
+        name: ASUS VivoBook 15 M513IA
+      - type: CPU
+        name: AMD Ryzen™ 7 4700U
+      - type: SSD
+        name: ADATA LEGEND 710 2TB M.2 NVMe™
+      - type: RAM
+        name: 16GB DDR4
+      - type: GPU
+        name: AMD Radeon™ Graphics

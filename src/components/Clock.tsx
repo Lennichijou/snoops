@@ -39,9 +39,9 @@ const MoscowClock = () => {
 
   return (
     <Card label="~/current_time" icon={ICON_CLOCK} wrapperClassName="flex-1">
-      <p className="mt-1"><b>{now}</b></p>
-      <p><small>{date.replace(/^./, (char) => char.toLowerCase())}</small></p>
-      <small className="opacity-60">{TIME_ZONE}</small>
+      <p className="mt-1 text-xl"><b>{now}</b></p>
+      <p className='-mt-1'><small>{date.replace(/^./, (char) => char.toLowerCase())}</small></p>
+      <p className='-mt-1'><small className="opacity-60">{TIME_ZONE}</small></p>
     </Card>
   );
 };

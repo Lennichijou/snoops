@@ -9,16 +9,18 @@ const KOITO_URL = import.meta.env.KOITO_URL;
 const API_URL = '/api/koito';
 const POLL_INTERVAL_MS = 30_000;
 
-type Track = { title: string; artists: string[] };
+type Track = {
+  title: string;
+  artists: string[];
+  album: string | null;
+  cover: string | null;
+};
 
 type Kind = 'loading' | 'playing' | 'last' | 'idle' | 'error';
 
 type State =
   | { kind: 'loading' | 'idle' | 'error' }
   | { kind: 'playing' | 'last'; track: Track };
-
-const formatTrack = ({ title, artists }: Track) =>
-  artists.length > 0 ? `${artists.join(', ')} - ${title}` : title;
 
 const NowPlaying = () => {
   const [state, setState] = useState<State>({ kind: 'loading' });
@@ -68,16 +70,45 @@ const NowPlaying = () => {
     text = 'Ничего';
   } else if (track) {
     icon = kind === 'last' ? Pause : Play;
-    text = formatTrack(track);
   }
 
   if (kind === 'loading') return <NowPlayingSkeleton />;
 
   return (
     <CardLink label="~/koito" icon={ICON_KOITO} href={KOITO_URL} viewBox="0 0 512 512" className="koito">
-      <p className="mt-1">
-        {icon ? <BoxIcon icon={icon} pack="filled" /> : null} {text}
-      </p>
+      {track ? (
+        <div className="mt-2 flex items-center gap-2 min-w-0">
+          {track.cover && (
+            <img
+              src={track.cover}
+              alt=""
+              width="48"
+              height="48"
+              loading="lazy"
+              className="h-12 w-12 shrink-0 rounded-2xl border-2 object-cover"
+            />
+          )}
+          <div className="min-w-0">
+            <p className="mt-0.5">
+              {icon ? <BoxIcon icon={icon} pack="filled" /> : null} <b>{track.title}</b>
+            </p>
+            <p className="-mt-1">
+            {track.artists.length > 0 && (
+              
+                <small className="">{track.artists.join(', ')}</small>
+              
+            )}
+            {track.album && (
+               <><small className="opacity-60"> - {track.album}</small></>
+            )}
+            </p>
+          </div>
+        </div>
+      ) : (
+        <p className="mt-1">
+          {icon ? <BoxIcon icon={icon} pack="filled" /> : null} {text}
+        </p>
+      )}
     </CardLink>
   );
 };

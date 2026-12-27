@@ -138,7 +138,7 @@ const MoscowWeather = () => {
           </small>
         </p>
       )}
-      <p className="">
+      <p className="-mt-1">
         <small className="opacity-60">
           Powered by <a href={WTTR_URL} target="_blank" rel="noreferrer">wttr.in</a>.{' '}
         </small>

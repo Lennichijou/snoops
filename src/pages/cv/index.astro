@@ -100,11 +100,9 @@ const languages: Language[] = cv.languages ?? [];
       <ul class="flex flex-col gap-2 list-none p-0 mb-1">
         {education.map((edu: Education) => (
           <li>
-            <span class="font-bold">{edu.university}</span>
-            <br>
-            {edu.major}
-            <br>
-            <small class="opacity-75">{[edu.duration, edu.location].filter(Boolean).join(" · ")}</small>
+            <p class="font-bold">{edu.university}</p>
+            <p>{edu.major}</p>
+            <p><small class="opacity-75 -mt-1">{[edu.duration, edu.location].filter(Boolean).join(" · ")}</small></p>
           </li>
         ))}
       </ul>

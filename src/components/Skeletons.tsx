@@ -57,9 +57,19 @@ export const GitHubSkeleton = () => (
 
 export const NowPlayingSkeleton = () => (
   <CardLink label="~/koito" icon={ICON_KOITO} href={KOITO_URL} viewBox="0 0 512 512" className="koito" busy>
-    <p className="mt-1">
-      <SkeletonBar className="h-[1em] w-3/4" />
-    </p>
+    <div className="mt-2 flex items-center gap-2 min-w-0">
+      <SkeletonBar className="h-12 w-12 shrink-0 rounded-2xl!" />
+      <div className="min-w-0">
+        <p className="mt-0.5">
+          <SkeletonBar className="h-[1em] w-3/4" />
+        </p>
+        <p className="-mt-1">
+          <small>
+            <SkeletonBar className="h-[0.9em] w-5/6" />
+          </small>
+        </p>
+      </div>
+    </div>
   </CardLink>
 );
 

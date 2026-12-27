@@ -13,7 +13,20 @@ import ButtonLinkless from "./ButtonLinkless.astro";
 	<rect width="20" height="10" x="2" y="7" fill="currentColor" rx="2" ry="2" /></svg> ~/88x31</code></p>
     </div>
     <div class="flex gap-2 flex-wrap">
-<img src="88x31/lennydot.png" alt="Вы находитесь здесь" width="88" height="31" class="w-22 h-7.75 border-2" />
+    <button
+      type="button"
+      class="group relative cursor-pointer rounded-lg border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+      data-copy-link
+      aria-describedby="lennydot-tooltip"
+      aria-label="Вы находитесь здесь. Скопировать ссылку на картинку"
+    >
+      <img src="88x31/lennydot.png" alt="Вы находитесь здесь" width="88" height="31" class="w-22 h-7.75" />
+      <span
+        id="lennydot-tooltip"
+        role="tooltip"
+        class="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1.5 -translate-x-1/2 whitespace-nowrap rounded-xl border-2 bg-zinc-900 px-2 py-1 text-xs opacity-0 shadow-md transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+      >скопировать</span>
+    </button>
     <Button href="https://dankin.dev" src="88x31/dankindev.png" name="dankin.dev" />
     <Button href="https://astro.build" src="88x31/astro.png" name="Astro"/>
     <Button href="https://caddyserver.com" src="88x31/caddy.png" name="Caddy"/>
@@ -26,3 +39,37 @@ import ButtonLinkless from "./ButtonLinkless.astro";
 
     </div>
 </div>
+
+<script>
+  const TIP_TEXT = 'скопировать';
+  let tipTimer = 0;
+
+  const copyText = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  document.addEventListener('click', async (event) => {
+    const button = event.target instanceof Element ? event.target.closest('[data-copy-link]') : null;
+    if (!button) return;
+
+    const url = button.querySelector('img')?.src;
+    if (!url) return;
+
+    const ok = await copyText(url);
+    const tip = button.querySelector<HTMLElement>('[role="tooltip"]');
+    if (!tip) return;
+
+    clearTimeout(tipTimer);
+    tip.textContent = ok ? 'скопировано!' : 'не удалось скопировать';
+    tip.style.opacity = '1';
+    tipTimer = window.setTimeout(() => {
+      tip.textContent = TIP_TEXT;
+      tip.style.opacity = '';
+    }, 1600);
+  });
+</script>
