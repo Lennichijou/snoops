@@ -85,7 +85,7 @@ const NowPlaying = () => {
               width="48"
               height="48"
               loading="lazy"
-              className="h-12 w-12 shrink-0 rounded-2xl border-2 object-cover"
+              className="h-12 w-12 shrink-0 rounded-2xl  object-cover"
             />
           )}
           <div className="min-w-0">
@@ -94,12 +94,7 @@ const NowPlaying = () => {
             </p>
             <p className="-mt-1">
             {track.artists.length > 0 && (
-              
                 <small className="">{track.artists.join(', ')}</small>
-              
-            )}
-            {track.album && (
-               <><small className="opacity-60"> - {track.album}</small></>
             )}
             </p>
           </div>

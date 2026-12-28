@@ -9,7 +9,7 @@ const uses = parse(usesRaw);
 
 interface Part {
   type: string;
-  name: string;
+  name: string | string[];
 }
 
 interface Device {
@@ -23,25 +23,29 @@ const devices: Device[] = uses.devices ?? [];
 
 <Layout title="Сетап">
 
-<div class="flex min-h-[calc(100dvh-5.5rem)] flex-col justify-center gap-4">
 <div class="container flex flex-col w-full mx-auto gap-1 min-w-0 intro-reveal">
 
 {devices.map((device: Device) => (
-  <Card label={`~/${device.name.split('@').pop()}`} icon="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z">
+  <Card label={`~/${device.name}`} icon="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z">
     <div class="mt-1 flex flex-col sm:flex-row gap-2 min-w-0">
       <div class="min-w-0 sm:w-40 shrink-0">
         <p class="font-bold">{device.type}</p>
-        <p class="-mt-1"><small class="opacity-60"><code>{device.name}</code></small></p>
       </div>
       <div class="min-w-0 flex-1 my-1 sm:my-0">
-        <ul class="flex flex-col gap-1 list-none p-0 m-0">
-          {(device.components ?? []).map((part: Part) => (
-            <li>
-              <p class="opacity-75 uppercase text-xs">{part.type}</p>
-              <p class="mb-2"><code>{part.name}</code></p>
-            </li>
-          ))}
-        </ul>
+        <table class="w-full border-collapse">
+          <tbody>
+            {(device.components ?? []).map((part: Part) => (
+              <tr class="block pb-2 sm:table-row">
+                <td class="block opacity-75 uppercase text-xs whitespace-nowrap sm:table-cell sm:py-1 sm:pr-3 sm:align-center">{part.type}</td>
+                <td class="block wrap-break-word sm:table-cell sm:py-1 sm:align-top">
+                  {Array.isArray(part.name)
+                    ? part.name.map((item) => <code class="block">{item}</code>)
+                    : <code>{part.name}</code>}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   </Card>
@@ -51,6 +55,6 @@ const devices: Device[] = uses.devices ?? [];
   <Footer />
 </div>
 </div>
-</div>
+
 
 </Layout>

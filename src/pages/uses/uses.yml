@@ -1,6 +1,6 @@
 devices:
   - type: Основной ПК
-    name: lenny@desktop
+    name: desktop
     components:
       - type: Матплата
         name: GIGABYTE B650M GAMING WIFI
@@ -15,15 +15,13 @@ devices:
       - type: GPU
         name: Nvidia GeForce RTX 5060 Ti 16GB
       - type: Монитор
-        name: 'Xiaomi A24i 2026 23.8" 144Hz 1920x1080'
-      - type: Монитор
-        name: 'Xiaomi A22i 21.45" 75Hz 1920x1080'
+        name: [Xiaomi A24i 2026 23.8" 144Hz 1920x1080, Xiaomi A22i 21.45" 75Hz 1920x1080]
       - type: Клавиатура
         name: AJAZZ AK820 Wired Version Mechanical Keyboard
       - type: Мышь
         name: Logitech G102 LIGHTSYNC
   - type: Ноутбук
-    name: lenny@vivobook
+    name: vivobook
     components:
       - type: Модель
         name: ASUS VivoBook 15 M513IA
